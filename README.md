@@ -119,7 +119,7 @@ $$
 With no fatigue ($f = 0$), the team holds steady when the backlog and the headcount stop changing. The balance point is the same at every sprint length:
 
 $$
-a^{*} = \frac{1/H + d}{\eta \, p \, m} = \frac{\kappa \, (1 + d \, H)}{v \, p \, m}, \qquad w^{*} = \frac{r \, (1 - a^{*}/K) + i_0/a^{*}}{p \, m}
+a^\ast = \frac{1/H + d}{\eta \, p \, m} = \frac{\kappa \, (1 + d \, H)}{v \, p \, m}, \qquad w^\ast = \frac{r \, (1 - a^\ast/K) + i_0/a^\ast}{p \, m}
 $$
 
 ## License
