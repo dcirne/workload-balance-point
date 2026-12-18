@@ -50,7 +50,7 @@ Every setting sits in the CONFIG block at the top of `workload_balance_point.py`
 | `SHORTFALL` | | 0.30 | How far below its balance headcount the team starts in the shock test |
 | `SPRINT_LENGTHS_TO_TEST` | | 1, 2, 4, 8, 16, 26 | Sprint lengths, in weeks, used for the shock test and the AI scenarios |
 
-Revenue, cost, and funding horizon together set how many hires one finished assignment pays for: $\eta = v / (\kappa \, H)$.
+Revenue, cost, and funding horizon together set how many hires one finished assignment pays for: $\eta = v / (\kappa H)$.
 
 ## What it writes
 
@@ -75,13 +75,13 @@ At the start of sprint $s$, five variables describe where the team stands: $s$, 
 Within a sprint, work flows continuously. Starting from $a(0) = a_s$, the backlog moves according to
 
 $$
-\frac{da}{dt} = r \, a \left(1 - \frac{a}{K}\right) + i_0 - p_{eff} \, a \, w_s, \qquad a_{s+1} = a(\Delta t)
+\frac{da}{dt} = r a \left(1 - \frac{a}{K}\right) + i_0 - p_{eff} a w_s, \qquad a_{s+1} = a(\Delta t)
 $$
 
 where $a(t)$ is open assignments $t$ weeks into the sprint. Assignments completed during the sprint are
 
 $$
-C_s = p_{eff} \, w_s \int_0^{\Delta t} a(t) \, dt
+C_s = p_{eff} w_s \int_0^{\Delta t} a(t) dt
 $$
 
 Because headcount and fatigue stay fixed inside a sprint, both $a(t)$ and its integral $C_s$ have closed-form solutions, so the model needs no small time steps.
@@ -89,7 +89,7 @@ Because headcount and fatigue stay fixed inside a sprint, both $a(t)$ and its in
 ### Workers
 
 $$
-w_{s+1} = w_s + \eta \, C_s - \Delta t \left(\frac{1}{H} + d_{eff}\right) w_s, \qquad \eta = \frac{v}{\kappa \, H}
+w_{s+1} = w_s + \eta C_s - \Delta t \left(\frac{1}{H} + d_{eff}\right) w_s, \qquad \eta = \frac{v}{\kappa H}
 $$
 
 The company hires out of its operating profit and cuts when it incurs losses.
@@ -97,13 +97,13 @@ The company hires out of its operating profit and cuts when it incurs losses.
 ### Fatigue
 
 $$
-f_{s+1} = \overline{f} + (f_s - \overline{f}) \, e^{(-k \, \Delta t)}, \qquad f_{s+1} \in [0, 1]
+f_{s+1} = \overline{f} + (f_s - \overline{f}) e^{(-k \Delta t)}, \qquad f_{s+1} \in [0, 1]
 $$
 
 where
 
 $$
-\overline{f} = \frac{\alpha \, \max(0, L_s - c)}{k}, \qquad k = \beta + \rho \, \max(0, c - L_s), \qquad L_s = \frac{\int a(t) \, dt}{\Delta t \, w_s}
+\overline{f} = \frac{\alpha \max(0, L_s - c)}{k}, \qquad k = \beta + \rho \max(0, c - L_s), \qquad L_s = \frac{\int a(t) dt}{\Delta t w_s}
 $$
 
 $L_s$ is the sprint's average load (open assignments) per worker, and $\overline{f}$ is the fatigue level the sprint's load would hold the team at if it lasted.
@@ -111,7 +111,7 @@ $L_s$ is the sprint's average load (open assignments) per worker, and $\overline
 ### How fatigue feeds back
 
 $$
-p_{eff} = p \, m \, (1 - \delta \, f_s), \qquad d_{eff} = d + \gamma \, f_s
+p_{eff} = p m (1 - \delta f_s), \qquad d_{eff} = d + \gamma f_s
 $$
 
 ### The balance point
@@ -119,7 +119,7 @@ $$
 With no fatigue ($f = 0$), the team holds steady when the backlog and the headcount stop changing. The balance point is the same at every sprint length:
 
 $$
-a^\ast = \frac{1/H + d}{\eta \, p \, m} = \frac{\kappa \, (1 + d \, H)}{v \, p \, m}, \qquad w^\ast = \frac{r \, (1 - a^\ast/K) + i_0/a^\ast}{p \, m}
+a^\ast = \frac{1/H + d}{\eta p m} = \frac{\kappa (1 + d H)}{v p m}, \qquad w^\ast = \frac{r (1 - a^\ast/K) + i_0/a^\ast}{p m}
 $$
 
 ## License
